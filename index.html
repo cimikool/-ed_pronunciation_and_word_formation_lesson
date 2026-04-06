@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>-ED Rules & Word Formation · Interactive Lesson</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --bg: #0f1117;
+  --surface: #181c27;
+  --surface2: #1f2435;
+  --border: #2a3050;
+  --text: #e8eaf0;
+  --muted: #7a82a0;
+  --ed-col: #f5a623;
+  --ed-dim: #7a5010;
+  --wf-col: #4fc3f7;
+  --wf-dim: #1a4a60;
+  --green: #4caf82;
+  --red: #f06470;
+  --purple: #b07af5;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,.4);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Karla',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  font-size:16px;
+}
+
+/* ── HEADER ── */
+.header{
+  background:linear-gradient(135deg,#12151f 0%,#1a2040 100%);
+  border-bottom:2px solid var(--border);
+  padding:20px 24px 0;
+  position:relative;
+  overflow:hidden;
+}
+.header::after{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(245,166,35,.08),transparent);
+  pointer-events:none;
+}
+.header-top{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;position:relative;z-index:1;
+}
+.lesson-tag{
+  font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--ed-col);font-weight:700;margin-bottom:6px;
+}
+.header h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.6rem,5vw,2.6rem);
+  font-weight:800;line-height:1.1;color:#fff;
+}
+.header h1 .accent{color:var(--ed-col);}
+.header h1 .accent2{color:var(--wf-col);}
+.header-sub{font-size:.82rem;color:var(--muted);margin-top:5px;}
+.school-tag{
+  display:inline-block;margin:10px 0 0;
+  padding:3px 14px;border-radius:50px;
+  border:1px solid var(--border);
+  font-size:.65rem;color:var(--muted);letter-spacing:.06em;
+}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;gap:4px;overflow-x:auto;
+  padding:16px 0 0;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex-shrink:0;padding:8px 16px;
+  border:none;border-radius:10px 10px 0 0;
+  font-family:'Karla',sans-serif;
+  font-size:.75rem;font-weight:700;
+  letter-spacing:.03em;cursor:pointer;
+  background:rgba(255,255,255,.05);
+  color:var(--muted);transition:all .2s;
+  white-space:nowrap;
+}
+.tab-btn.active{background:var(--surface);color:#fff;}
+.tab-btn.tab-ed.active{color:var(--ed-col);}
+.tab-btn.tab-wf.active{color:var(--wf-col);}
+.tab-btn:hover:not(.active){background:rgba(255,255,255,.09);color:var(--text);}
+
+/* ── SECTIONS ── */
+.section{display:none;padding:24px 20px 48px;max-width:840px;margin:0 auto;}
+.section.active{display:block;}
+
+/* ── SECTION HEADER ── */
+.sec-head{margin-bottom:20px;}
+.sec-title{
+  font-family:'Syne',sans-serif;font-size:1.4rem;
+  font-weight:800;color:#fff;
+  display:flex;align-items:center;gap:10px;margin-bottom:4px;
+}
+.sec-title .dot{
+  width:12px;height:12px;border-radius:50%;flex-shrink:0;
+}
+.dot-ed{background:var(--ed-col);}
+.dot-wf{background:var(--wf-col);}
+.dot-pr{background:var(--purple);}
+.sec-sub{font-size:.84rem;color:var(--muted);line-height:1.6;}
+
+/* ── CARD ── */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-bottom:16px;
+}
+.card-title{
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.card-title.ct-ed{color:var(--ed-col);}
+.card-title.ct-wf{color:var(--wf-col);}
+
+/* ── RULE TABLE ── */
+.rule-table{width:100%;border-collapse:collapse;font-size:.84rem;}
+.rule-table th{
+  background:var(--surface2);color:var(--muted);
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 12px;text-align:left;
+}
+.rule-table td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top;}
+.rule-table tr:hover td{background:rgba(255,255,255,.03);}
+.rule-name{font-weight:700;color:#fff;white-space:nowrap;}
+.rule-cond{color:var(--muted);font-size:.8rem;line-height:1.5;}
+.rule-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.chip{
+  display:inline-block;padding:2px 10px;border-radius:50px;
+  font-size:.75rem;font-weight:600;
+}
+.chip-ed{background:rgba(245,166,35,.15);color:var(--ed-col);border:1px solid rgba(245,166,35,.3);}
+.chip-wf{background:rgba(79,195,247,.12);color:var(--wf-col);border:1px solid rgba(79,195,247,.25);}
+.chip-gr{background:rgba(76,175,130,.12);color:var(--green);border:1px solid rgba(76,175,130,.25);}
+.chip-rd{background:rgba(240,100,112,.12);color:var(--red);border:1px solid rgba(240,100,112,.25);}
+
+.arrow{color:var(--muted);margin:0 4px;}
+
+/* ── PRONUNCIATION BOXES ── */
+.pron-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px;}
+.pron-box{border-radius:12px;padding:14px;text-align:center;}
+.pron-t{background:rgba(76,175,130,.1);border:1px solid rgba(76,175,130,.25);}
+.pron-d{background:rgba(79,195,247,.08);border:1px solid rgba(79,195,247,.2);}
+.pron-id{background:rgba(176,122,245,.1);border:1px solid rgba(176,122,245,.25);}
+.pron-sound{
+  font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;
+  margin-bottom:4px;
+}
+.pron-t .pron-sound{color:var(--green);}
+.pron-d .pron-sound{color:var(--wf-col);}
+.pron-id .pron-sound{color:var(--purple);}
+.pron-rule{font-size:.72rem;color:var(--muted);margin-bottom:8px;line-height:1.4;}
+.pron-words{font-size:.75rem;line-height:1.8;color:var(--text);}
+.pron-words span{font-weight:700;}
+
+/* ── SUFFIX / PREFIX GRID ── */
+.affix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;}
+.affix-card{
+  background:var(--surface2);border-radius:10px;
+  padding:12px 14px;border:1px solid var(--border);
+}
+.affix-label{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;font-weight:700;
+}
+.affix-tag{
+  font-family:'Syne',sans-serif;font-size:1.1rem;
+  font-weight:800;color:var(--wf-col);margin-bottom:4px;
+}
+.affix-meaning{font-size:.75rem;color:var(--muted);margin-bottom:8px;}
+.affix-words{display:flex;flex-wrap:wrap;gap:4px;}
+
+/* ── WORD TREE ── */
+.word-tree{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:16px;
+  text-align:center;
+}
+.tree-root{
+  display:inline-block;
+  background:var(--wf-col);color:#0f1117;
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;
+  padding:6px 20px;border-radius:50px;margin-bottom:14px;
+}
+.tree-branches{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+}
+.tree-branch{
+  border:1.5px solid var(--border);border-radius:10px;
+  padding:8px 14px;font-size:.8rem;text-align:left;
+  min-width:110px;background:var(--surface);
+}
+.branch-form{font-weight:700;color:var(--text);font-size:.85rem;}
+.branch-type{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
+
+/* ══════════════════════════════
+   PRACTICE TASKS
+══════════════════════════════ */
+.task{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-bottom:18px;
+}
+.task-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.task-num{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;
+  flex-shrink:0;
+}
+.tn-ed{background:var(--ed-col);color:#0f1117;}
+.tn-wf{background:var(--wf-col);color:#0f1117;}
+.tn-mix{background:var(--purple);color:#fff;}
+.task-label{flex:1;}
+.task-type{
+  font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:2px;
+}
+.task-q{font-weight:700;color:#fff;font-size:.92rem;}
+
+/* Multiple Choice */
+.mc-item{margin-bottom:14px;}
+.mc-prompt{font-size:.88rem;color:var(--text);margin-bottom:8px;line-height:1.5;}
+.mc-prompt strong{color:var(--ed-col);}
+.mc-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.mc-opt{
+  padding:6px 16px;border-radius:8px;border:1.5px solid var(--border);
+  background:transparent;color:var(--text);font-family:'Karla',sans-serif;
+  font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.mc-opt:hover{border-color:var(--ed-col);color:var(--ed-col);}
+.mc-opt.correct{border-color:var(--green);background:rgba(76,175,130,.15);color:var(--green);}
+.mc-opt.wrong{border-color:var(--red);background:rgba(240,100,112,.12);color:var(--red);}
+.mc-opt.disabled{pointer-events:none;opacity:.5;}
+.mc-opt.reveal{border-color:var(--green);color:var(--green);opacity:1!important;}
+
+/* Gap Fill */
+.gf-sent{
+  font-size:.9rem;line-height:2;color:var(--text);margin-bottom:10px;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;
+}
+.gf-input{
+  border:none;border-bottom:2px solid var(--border);
+  background:transparent;color:var(--ed-col);
+  font-family:'Karla',sans-serif;font-size:.9rem;font-weight:700;
+  width:100px;text-align:center;outline:none;padding:2px 4px;
+  transition:border-color .2s;
+}
+.gf-input:focus{border-color:var(--ed-col);}
+.gf-input.correct{border-color:var(--green);color:var(--green);}
+.gf-input.wrong{border-color:var(--red);color:var(--red);}
+.hint-clue{font-size:.75rem;color:var(--muted);font-style:italic;}
+
+/* Sort / Classify */
+.sort-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.sort-col{
+  border-radius:10px;padding:12px;min-height:90px;
+  border:1.5px dashed var(--border);
+  display:flex;flex-direction:column;gap:6px;
+}
+.sort-col-title{
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:700;margin-bottom:4px;
+}
+.sort-word-bank{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.sort-word{
+  padding:5px 14px;border-radius:8px;
+  background:var(--surface2);border:1.5px solid var(--border);
+  font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .2s;color:var(--text);
+  font-family:'Karla',sans-serif;
+}
+.sort-word:hover{border-color:var(--ed-col);color:var(--ed-col);}
+.sort-word.placed{opacity:.35;pointer-events:none;}
+.sort-slot{
+  padding:4px 10px;border-radius:6px;
+  font-size:.8rem;font-weight:600;
+  display:inline-block;
+}
+.slot-t{background:rgba(76,175,130,.15);color:var(--green);}
+.slot-d{background:rgba(79,195,247,.1);color:var(--wf-col);}
+.slot-id{background:rgba(176,122,245,.12);color:var(--purple);}
+.slot-wrong{background:rgba(240,100,112,.12);color:var(--red);}
+
+/* Error correction */
+.ec-item{
+  background:var(--surface2);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.ec-num{
+  font-family:'Syne',sans-serif;font-size:.8rem;font-weight:800;
+  color:var(--muted);flex-shrink:0;padding-top:2px;
+}
+.ec-wrong{
+  color:var(--red);text-decoration:line-through;
+  font-size:.88rem;margin-bottom:4px;
+}
+.ec-input{
+  border:none;border-bottom:2px solid var(--border);
+  background:transparent;color:var(--green);
+  font-family:'Karla',sans-serif;font-size:.88rem;font-weight:700;
+  min-width:180px;outline:none;padding:2px 4px;
+  transition:border-color .2s;
+}
+.ec-input:focus{border-color:var(--green);}
+.ec-input.correct{border-color:var(--green);}
+.ec-input.wrong{border-color:var(--red);color:var(--red);}
+
+/* Transformation */
+.tf-item{
+  background:var(--surface2);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;
+}
+.tf-source{font-size:.85rem;color:var(--muted);}
+.tf-source strong{color:var(--text);}
+.tf-target{display:flex;align-items:center;gap:6px;font-size:.85rem;}
+
+/* Buttons */
+.btn{
+  padding:10px 22px;border-radius:10px;border:none;
+  font-family:'Karla',sans-serif;font-size:.85rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.btn:active{transform:scale(.97);}
+.btn-ed{background:var(--ed-col);color:#0f1117;}
+.btn-wf{background:var(--wf-col);color:#0f1117;}
+.btn-pr{background:var(--purple);color:#fff;}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text);}
+.btn:hover:not(:disabled){filter:brightness(1.12);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+
+/* Feedback strip */
+.fb-strip{
+  margin-top:12px;padding:10px 14px;border-radius:10px;
+  font-size:.82rem;font-weight:600;display:none;
+}
+.fb-strip.show{display:block;}
+.fb-strip.ok{background:rgba(76,175,130,.15);color:var(--green);border:1px solid rgba(76,175,130,.3);}
+.fb-strip.err{background:rgba(240,100,112,.1);color:var(--red);border:1px solid rgba(240,100,112,.25);}
+.fb-strip.info{background:rgba(79,195,247,.08);color:var(--wf-col);border:1px solid rgba(79,195,247,.2);}
+
+/* Score badge */
+.score-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 16px;border-radius:50px;
+  font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;
+  background:var(--surface2);border:1px solid var(--border);
+  margin-left:auto;
+}
+
+/* ── QUIZ (final) ── */
+.quiz-q{
+  background:var(--surface2);border-radius:12px;
+  padding:14px 16px;margin-bottom:12px;
+  border-left:3px solid transparent;
+}
+.quiz-q.qed{border-color:var(--ed-col);}
+.quiz-q.qwf{border-color:var(--wf-col);}
+.quiz-q.qmix{border-color:var(--purple);}
+.quiz-q-text{font-size:.88rem;color:var(--text);margin-bottom:10px;line-height:1.5;}
+.quiz-q-text .blank{
+  display:inline-block;border-bottom:2px solid var(--border);
+  min-width:70px;text-align:center;color:var(--muted);
+}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.qopt{
+  padding:6px 14px;border-radius:8px;
+  border:1.5px solid var(--border);
+  background:transparent;color:var(--text);
+  font-family:'Karla',sans-serif;font-size:.8rem;font-weight:600;
+  cursor:pointer;transition:all .18s;
+}
+.qopt:hover:not(.disabled){border-color:var(--purple);color:var(--purple);}
+.qopt.correct{border-color:var(--green);background:rgba(76,175,130,.15);color:var(--green);}
+.qopt.wrong{border-color:var(--red);background:rgba(240,100,112,.12);color:var(--red);}
+.qopt.reveal{border-color:var(--green);color:var(--green);}
+.qopt.disabled{pointer-events:none;}
+.quiz-result{
+  text-align:center;padding:28px 20px;
+  background:var(--surface2);border-radius:var(--radius);
+  border:1px solid var(--border);margin-top:16px;display:none;
+}
+.quiz-result.show{display:block;}
+.quiz-score-big{
+  font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:#fff;
+}
+.quiz-score-lbl{font-size:.8rem;color:var(--muted);margin-bottom:10px;}
+.quiz-msg{font-size:.95rem;font-weight:600;margin-top:8px;}
+
+/* ── PROGRESS BAR ── */
+.progress-wrap{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 20px;background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.progress-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex-shrink:0;}
+.progress-track{flex:1;height:5px;background:var(--surface2);border-radius:5px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:5px;background:var(--ed-col);transition:width .4s;}
+.progress-pct{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:800;color:var(--ed-col);flex-shrink:0;}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:16px 20px;
+  font-size:.68rem;color:var(--muted);
+  border-top:1px solid var(--border);letter-spacing:.04em;
+}
+footer strong{color:var(--text);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:520px){
+  .section{padding:18px 14px 40px;}
+  .pron-grid{grid-template-columns:1fr;}
+  .sort-grid{grid-template-columns:1fr;}
+  .tf-item{grid-template-columns:1fr;}
+  .affix-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <div class="lesson-tag">📘 Grammar & Vocabulary · Common Core</div>
+    <h1><span class="accent">-ED Rules</span> &amp; <span class="accent2">Word Formation</span></h1>
+    <div class="header-sub">Spelling · Pronunciation · Prefixes &amp; Suffixes · Practice Tasks</div>
+    <div class="school-tag">Prof. Salah Sahmoudi · Abdellah Guennoun High School, Saïss-Fès</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn tab-ed active" onclick="showTab('ed-rules',this)">📗 -ED Spelling</button>
+    <button class="tab-btn tab-ed"        onclick="showTab('ed-pron',this)">🔊 -ED Sound</button>
+    <button class="tab-btn tab-wf"        onclick="showTab('wf-prefix',this)">🧩 Prefixes</button>
+    <button class="tab-btn tab-wf"        onclick="showTab('wf-suffix',this)">🔤 Suffixes</button>
+    <button class="tab-btn tab-ed"        onclick="showTab('prac-ed',this)">✏️ -ED Practice</button>
+    <button class="tab-btn tab-wf"        onclick="showTab('prac-wf',this)">✏️ WF Practice</button>
+    <button class="tab-btn"              onclick="showTab('quiz',this)">🏆 Final Quiz</button>
+  </div>
+</header>
+
+<!-- Progress -->
+<div class="progress-wrap">
+  <div class="progress-label">Progress</div>
+  <div class="progress-track"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+  <div class="progress-pct" id="progPct">0%</div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 1 · -ED SPELLING RULES
+════════════════════════════════ -->
+<div id="tab-ed-rules" class="section active">
+  <div class="sec-head">
+    <div class="sec-title"><div class="dot dot-ed"></div>-ED Spelling Rules</div>
+    <div class="sec-sub">To form the simple past of <strong>regular verbs</strong>, we add <strong>-ed</strong>. But the spelling changes depending on how the verb ends.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title ct-ed">📋 The Four Rules</div>
+    <table class="rule-table">
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>When?</th>
+          <th>Examples</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="rule-name">1 · Just add -ED</div></td>
+          <td><div class="rule-cond">Most verbs ending in a consonant<br>(not <em>e</em>, not CVC)</div></td>
+          <td>
+            <div class="rule-ex">
+              <span class="chip chip-ed">play <span class="arrow">→</span> played</span>
+              <span class="chip chip-ed">watch <span class="arrow">→</span> watched</span>
+              <span class="chip chip-ed">visit <span class="arrow">→</span> visited</span>
+              <span class="chip chip-ed">help <span class="arrow">→</span> helped</span>
+              <span class="chip chip-ed">clean <span class="arrow">→</span> cleaned</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="rule-name">2 · Drop -E, add -ED</div></td>
+          <td><div class="rule-cond">Verb already ends in <strong>-e</strong></div></td>
+          <td>
+            <div class="rule-ex">
+              <span class="chip chip-ed">dance <span class="arrow">→</span> danced</span>
+              <span class="chip chip-ed">love <span class="arrow">→</span> loved</span>
+              <span class="chip chip-ed">arrive <span class="arrow">→</span> arrived</span>
+              <span class="chip chip-ed">like <span class="arrow">→</span> liked</span>
+              <span class="chip chip-ed">use <span class="arrow">→</span> used</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="rule-name">3 · Change Y → IED</div></td>
+          <td><div class="rule-cond">Verb ends in <strong>consonant + y</strong><br>(NOT vowel + y)</div></td>
+          <td>
+            <div class="rule-ex">
+              <span class="chip chip-ed">study <span class="arrow">→</span> studied</span>
+              <span class="chip chip-ed">try <span class="arrow">→</span> tried</span>
+              <span class="chip chip-ed">carry <span class="arrow">→</span> carried</span>
+              <span class="chip chip-ed">worry <span class="arrow">→</span> worried</span>
+            </div>
+            <div style="margin-top:6px">
+              <span class="chip chip-gr">play <span class="arrow">→</span> played ✓ (vowel+y, just add -ed)</span>
+              <span class="chip chip-gr">enjoy <span class="arrow">→</span> enjoyed ✓</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="rule-name">4 · Double Consonant + ED</div></td>
+          <td><div class="rule-cond">1 syllable verb ending in<br><strong>CVC</strong> (consonant-vowel-consonant)<br>OR stressed CVC at end</div></td>
+          <td>
+            <div class="rule-ex">
+              <span class="chip chip-ed">stop <span class="arrow">→</span> stopped</span>
+              <span class="chip chip-ed">plan <span class="arrow">→</span> planned</span>
+              <span class="chip chip-ed">drop <span class="arrow">→</span> dropped</span>
+              <span class="chip chip-ed">jog <span class="arrow">→</span> jogged</span>
+              <span class="chip chip-ed">clap <span class="arrow">→</span> clapped</span>
+            </div>
+            <div style="margin-top:6px">
+              <span class="chip chip-rd">❌ Do NOT double: w, x, y → snow→snowed, fix→fixed</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title ct-ed">⚡ Quick Memory Aid</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:.83rem;">
+      <div style="background:var(--surface2);border-radius:10px;padding:12px;border:1px solid var(--border);">
+        <div style="font-weight:700;color:var(--ed-col);margin-bottom:4px">Rule 2 Check</div>
+        Does the verb end in <strong>-e</strong>? → Drop it, add <strong>-ed</strong><br>
+        <em style="color:var(--muted)">live → liv-ed ✓ (not liveed)</em>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:12px;border:1px solid var(--border);">
+        <div style="font-weight:700;color:var(--ed-col);margin-bottom:4px">Rule 3 Check</div>
+        Ends in <strong>consonant + y</strong>? → y becomes <strong>i</strong>, add <strong>-ed</strong><br>
+        <em style="color:var(--muted)">cry → cried ✓ (not cryed)</em>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:12px;border:1px solid var(--border);">
+        <div style="font-weight:700;color:var(--ed-col);margin-bottom:4px">Rule 4 Check</div>
+        Short verb, <strong>CVC</strong> pattern? → Double the last consonant<br>
+        <em style="color:var(--muted)">run → ran (irregular!)<br>hop → hopped ✓</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 2 · -ED PRONUNCIATION
+════════════════════════════════ -->
+<div id="tab-ed-pron" class="section">
+  <div class="sec-head">
+    <div class="sec-title"><div class="dot dot-ed"></div>-ED Pronunciation</div>
+    <div class="sec-sub">The <strong>-ed</strong> ending is always <em>spelled</em> the same, but pronounced in <strong>three different ways</strong> depending on the final sound of the verb.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title ct-ed">🔊 The Three Sounds</div>
+    <div class="pron-grid">
+      <div class="pron-box pron-t">
+        <div class="pron-sound">/t/</div>
+        <div class="pron-rule">After <strong>voiceless</strong> sounds:<br>p · k · f · s · sh · ch · x</div>
+        <div class="pron-words">
+          <span>stop</span>ped &nbsp;·&nbsp; <span>look</span>ed<br>
+          <span>laugh</span>ed &nbsp;·&nbsp; <span>kiss</span>ed<br>
+          <span>wash</span>ed &nbsp;·&nbsp; <span>watch</span>ed<br>
+          <span>mix</span>ed
+        </div>
+      </div>
+      <div class="pron-box pron-d">
+        <div class="pron-sound">/d/</div>
+        <div class="pron-rule">After <strong>voiced</strong> sounds:<br>b · g · v · z · m · n · l · r<br>and all <strong>vowel</strong> sounds</div>
+        <div class="pron-words">
+          <span>rub</span>bed &nbsp;·&nbsp; <span>beg</span>ged<br>
+          <span>live</span>d &nbsp;·&nbsp; <span>learn</span>ed<br>
+          <span>call</span>ed &nbsp;·&nbsp; <span>open</span>ed<br>
+          <span>play</span>ed &nbsp;·&nbsp; <span>enjoy</span>ed
+        </div>
+      </div>
+      <div class="pron-box pron-id">
+        <div class="pron-sound">/ɪd/</div>
+        <div class="pron-rule">After <strong>/t/</strong> and <strong>/d/</strong> sounds only<br>(a new syllable is added)</div>
+        <div class="pron-words">
+          <span>want</span>ed &nbsp;·&nbsp; <span>start</span>ed<br>
+          <span>visit</span>ed &nbsp;·&nbsp; <span>need</span>ed<br>
+          <span>decid</span>ed &nbsp;·&nbsp; <span>land</span>ed<br>
+          <span>add</span>ed &nbsp;·&nbsp; <span>end</span>ed
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surface2);border-radius:10px;padding:12px;font-size:.8rem;color:var(--muted);border:1px solid var(--border)">
+      💡 <strong style="color:var(--text)">Key trick:</strong> Only use /ɪd/ after the letters <strong style="color:var(--purple)">T</strong> and <strong style="color:var(--purple)">D</strong>. Everything else is either /t/ (after voiceless) or /d/ (after voiced / vowels).
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title ct-ed">🎯 Common Mistakes</div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:.85rem;">
+      <div style="background:var(--surface2);border-radius:10px;padding:11px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <span style="color:var(--red)">❌ "visit-ed" (2 syllables, /vɪzɪt/)</span>
+        <span style="color:var(--muted)">→</span>
+        <span style="color:var(--green)">✓ "vis-it-ed" (3 syllables /ˈvɪzɪtɪd/) because T ends the base</span>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:11px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <span style="color:var(--red)">❌ "watched" pronounced /wɒtʃɪd/</span>
+        <span style="color:var(--muted)">→</span>
+        <span style="color:var(--green)">✓ "watched" = /wɒtʃt/ — ch is voiceless, so /t/ sound</span>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:11px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <span style="color:var(--red)">❌ "played" pronounced /pleɪt/</span>
+        <span style="color:var(--muted)">→</span>
+        <span style="color:var(--green)">✓ "played" = /pleɪd/ — ay is a vowel sound, so /d/</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 3 · PREFIXES
+════════════════════════════════ -->
+<div id="tab-wf-prefix" class="section">
+  <div class="sec-head">
+    <div class="sec-title"><div class="dot dot-wf"></div>Prefixes</div>
+    <div class="sec-sub">A <strong>prefix</strong> is added to the <em>beginning</em> of a word to change its meaning. It does NOT change the word class (noun stays noun, adjective stays adjective).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title ct-wf">🧩 Negative Prefixes</div>
+    <div class="affix-grid">
+      <div class="affix-card">
+        <div class="affix-label">Prefix</div>
+        <div class="affix-tag">un-</div>
+        <div class="affix-meaning">= not / opposite</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">unhappy</span>
+          <span class="chip chip-wf">unfair</span>
+          <span class="chip chip-wf">unkind</span>
+          <span class="chip chip-wf">unusual</span>
+          <span class="chip chip-wf">unable</span>
+          <span class="chip chip-wf">unemployed</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">Prefix</div>
+        <div class="affix-tag">dis-</div>
+        <div class="affix-meaning">= not / opposite</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">disagree</span>
+          <span class="chip chip-wf">dislike</span>
+          <span class="chip chip-wf">dishonest</span>
+          <span class="chip chip-wf">disappear</span>
+          <span class="chip chip-wf">disconnect</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">Prefix</div>
+        <div class="affix-tag">im- / in-</div>
+        <div class="affix-meaning">= not (before m/p or most)</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">impossible</span>
+          <span class="chip chip-wf">impatient</span>
+          <span class="chip chip-wf">incomplete</span>
+          <span class="chip chip-wf">incorrect</span>
+          <span class="chip chip-wf">invisible</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">Prefix</div>
+        <div class="affix-tag">il- / ir-</div>
+        <div class="affix-meaning">= not (before l / r)</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">illegal</span>
+          <span class="chip chip-wf">illogical</span>
+          <span class="chip chip-wf">irregular</span>
+          <span class="chip chip-wf">irresponsible</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">Prefix</div>
+        <div class="affix-tag">mis-</div>
+        <div class="affix-meaning">= wrongly / badly</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">misunderstand</span>
+          <span class="chip chip-wf">misspell</span>
+          <span class="chip chip-wf">misuse</span>
+          <span class="chip chip-wf">mislead</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">Prefix</div>
+        <div class="affix-tag">re-</div>
+        <div class="affix-meaning">= again</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">rewrite</span>
+          <span class="chip chip-wf">redo</span>
+          <span class="chip chip-wf">recycle</span>
+          <span class="chip chip-wf">rebuild</span>
+          <span class="chip chip-wf">return</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title ct-wf">📌 Choosing the Right Prefix</div>
+    <div style="background:var(--surface2);border-radius:10px;padding:14px;font-size:.83rem;border:1px solid var(--border)">
+      <div style="margin-bottom:8px">Use <strong style="color:var(--wf-col)">im-</strong> before words beginning with <strong>m</strong> or <strong>p</strong>: <em>im</em>moral, <em>im</em>possible</div>
+      <div style="margin-bottom:8px">Use <strong style="color:var(--wf-col)">il-</strong> before words beginning with <strong>l</strong>: <em>il</em>legal, <em>il</em>literate</div>
+      <div style="margin-bottom:8px">Use <strong style="color:var(--wf-col)">ir-</strong> before words beginning with <strong>r</strong>: <em>ir</em>regular, <em>ir</em>relevant</div>
+      <div>Use <strong style="color:var(--wf-col)">un-</strong> or <strong style="color:var(--wf-col)">dis-</strong> with most others — <em>un-</em> for adjectives, <em>dis-</em> often for verbs</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 4 · SUFFIXES
+════════════════════════════════ -->
+<div id="tab-wf-suffix" class="section">
+  <div class="sec-head">
+    <div class="sec-title"><div class="dot dot-wf"></div>Suffixes &amp; Word Families</div>
+    <div class="sec-sub">A <strong>suffix</strong> is added to the <em>end</em> of a word. It <strong>changes the word class</strong> (e.g. noun → adjective). Learning word families helps expand vocabulary fast.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title ct-wf">📦 Key Suffixes by Category</div>
+    <div class="affix-grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">
+      <div class="affix-card">
+        <div class="affix-label">→ Noun</div>
+        <div class="affix-tag">-tion / -sion</div>
+        <div class="affix-meaning">action / state</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">education</span>
+          <span class="chip chip-wf">pollution</span>
+          <span class="chip chip-wf">decision</span>
+          <span class="chip chip-wf">information</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">→ Noun</div>
+        <div class="affix-tag">-ness</div>
+        <div class="affix-meaning">state of being</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">happiness</span>
+          <span class="chip chip-wf">kindness</span>
+          <span class="chip chip-wf">sadness</span>
+          <span class="chip chip-wf">darkness</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">→ Noun</div>
+        <div class="affix-tag">-ment</div>
+        <div class="affix-meaning">result / state</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">development</span>
+          <span class="chip chip-wf">improvement</span>
+          <span class="chip chip-wf">employment</span>
+          <span class="chip chip-wf">movement</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">→ Adjective</div>
+        <div class="affix-tag">-ful / -less</div>
+        <div class="affix-meaning">full of / without</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">beautiful</span>
+          <span class="chip chip-wf">hopeful</span>
+          <span class="chip chip-wf">careless</span>
+          <span class="chip chip-wf">homeless</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">→ Adjective</div>
+        <div class="affix-tag">-ous / -al</div>
+        <div class="affix-meaning">having quality of</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">famous</span>
+          <span class="chip chip-wf">dangerous</span>
+          <span class="chip chip-wf">cultural</span>
+          <span class="chip chip-wf">national</span>
+        </div>
+      </div>
+      <div class="affix-card">
+        <div class="affix-label">→ Adverb</div>
+        <div class="affix-tag">-ly</div>
+        <div class="affix-meaning">in a … way</div>
+        <div class="affix-words">
+          <span class="chip chip-wf">quickly</span>
+          <span class="chip chip-wf">carefully</span>
+          <span class="chip chip-wf">happily</span>
+          <span class="chip chip-wf">angrily</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word Trees -->
+  <div class="card">
+    <div class="card-title ct-wf">🌳 Word Family Trees</div>
+
+    <div class="word-tree">
+      <div class="tree-root">SUCCESS</div>
+      <div class="tree-branches">
+        <div class="tree-branch"><div class="branch-form">succeed</div><div class="branch-type">verb</div></div>
+        <div class="tree-branch"><div class="branch-form">success</div><div class="branch-type">noun</div></div>
+        <div class="tree-branch"><div class="branch-form">successful</div><div class="branch-type">adjective</div></div>
+        <div class="tree-branch"><div class="branch-form">successfully</div><div class="branch-type">adverb</div></div>
+        <div class="tree-branch"><div class="branch-form">unsuccessful</div><div class="branch-type">adj (negative)</div></div>
+      </div>
+    </div>
+
+    <div class="word-tree">
+      <div class="tree-root" style="background:var(--purple);color:#fff">CREATE</div>
+      <div class="tree-branches">
+        <div class="tree-branch"><div class="branch-form">create</div><div class="branch-type">verb</div></div>
+        <div class="tree-branch"><div class="branch-form">creation</div><div class="branch-type">noun</div></div>
+        <div class="tree-branch"><div class="branch-form">creativity</div><div class="branch-type">noun</div></div>
+        <div class="tree-branch"><div class="branch-form">creative</div><div class="branch-type">adjective</div></div>
+        <div class="tree-branch"><div class="branch-form">creatively</div><div class="branch-type">adverb</div></div>
+        <div class="tree-branch"><div class="branch-form">creator</div><div class="branch-type">noun (person)</div></div>
+      </div>
+    </div>
+
+    <div class="word-tree">
+      <div class="tree-root" style="background:var(--green);color:#0f1117">EDUCATE</div>
+      <div class="tree-branches">
+        <div class="tree-branch"><div class="branch-form">educate</div><div class="branch-type">verb</div></div>
+        <div class="tree-branch"><div class="branch-form">education</div><div class="branch-type">noun</div></div>
+        <div class="tree-branch"><div class="branch-form">educational</div><div class="branch-type">adjective</div></div>
+        <div class="tree-branch"><div class="branch-form">educated</div><div class="branch-type">adjective</div></div>
+        <div class="tree-branch"><div class="branch-form">educator</div><div class="branch-type">noun (person)</div></div>
+        <div class="tree-branch"><div class="branch-form">uneducated</div><div class="branch-type">adj (negative)</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 5 · -ED PRACTICE
+════════════════════════════════ -->
+<div id="tab-prac-ed" class="section">
+  <div class="sec-head">
+    <div class="sec-title"><div class="dot dot-ed"></div>-ED Practice Tasks</div>
+    <div class="sec-sub">Four different task types to practise spelling and pronunciation of regular past tense verbs.</div>
+  </div>
+
+  <!-- TASK 1: Multiple Choice – Spelling -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-ed">1</div>
+      <div class="task-label">
+        <div class="task-type">Multiple Choice · Spelling</div>
+        <div class="task-q">Choose the correct past tense spelling.</div>
+      </div>
+      <div class="score-badge" id="t1score">0/6</div>
+    </div>
+
+    <div id="t1items"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-ed" onclick="checkT1()">Check Answers</button>
+      <button class="btn btn-outline" onclick="resetT1()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t1fb"></div>
+  </div>
+
+  <!-- TASK 2: Gap Fill – Apply the Rule -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-ed">2</div>
+      <div class="task-label">
+        <div class="task-type">Gap Fill · Write the Past Form</div>
+        <div class="task-q">Write the correct -ed form of the verb in brackets.</div>
+      </div>
+      <div class="score-badge" id="t2score">0/8</div>
+    </div>
+
+    <div id="t2items"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-ed" onclick="checkT2()">Check Answers</button>
+      <button class="btn btn-outline" onclick="resetT2()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t2fb"></div>
+  </div>
+
+  <!-- TASK 3: Sort by Pronunciation -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-ed">3</div>
+      <div class="task-label">
+        <div class="task-type">Classify · Pronunciation Sound</div>
+        <div class="task-q">Click a word, then click the correct sound column to place it.</div>
+      </div>
+      <div class="score-badge" id="t3score">0/9</div>
+    </div>
+
+    <div style="font-size:.8rem;color:var(--muted);margin-bottom:10px">Click a word from the bank, then click the correct column ↓</div>
+
+    <div class="sort-word-bank" id="t3bank"></div>
+
+    <div class="sort-grid">
+      <div class="sort-col" id="col-t" onclick="placeWord('t')">
+        <div class="sort-col-title" style="color:var(--green)">/t/ Sound</div>
+      </div>
+      <div class="sort-col" id="col-d" onclick="placeWord('d')">
+        <div class="sort-col-title" style="color:var(--wf-col)">/d/ Sound</div>
+      </div>
+      <div class="sort-col" id="col-id" onclick="placeWord('id')">
+        <div class="sort-col-title" style="color:var(--purple)">/ɪd/ Sound</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ed" onclick="checkT3()">Check</button>
+      <button class="btn btn-outline" onclick="resetT3()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t3fb"></div>
+  </div>
+
+  <!-- TASK 4: Error Correction -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-ed">4</div>
+      <div class="task-label">
+        <div class="task-type">Error Correction · Fix the Spelling</div>
+        <div class="task-q">Each sentence has ONE incorrectly spelled past tense verb. Write the correct form.</div>
+      </div>
+      <div class="score-badge" id="t4score">0/6</div>
+    </div>
+
+    <div id="t4items"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-ed" onclick="checkT4()">Check</button>
+      <button class="btn btn-outline" onclick="resetT4()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t4fb"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 6 · WORD FORMATION PRACTICE
+════════════════════════════════ -->
+<div id="tab-prac-wf" class="section">
+  <div class="sec-head">
+    <div class="sec-title"><div class="dot dot-wf"></div>Word Formation Practice</div>
+    <div class="sec-sub">Four task types covering prefixes, suffixes, and word families.</div>
+  </div>
+
+  <!-- TASK 5: Prefix Gap Fill -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-wf">5</div>
+      <div class="task-label">
+        <div class="task-type">Gap Fill · Add the Correct Prefix</div>
+        <div class="task-q">Add the correct negative prefix to complete the word.</div>
+      </div>
+      <div class="score-badge" id="t5score">0/8</div>
+    </div>
+
+    <div id="t5items"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-wf" onclick="checkT5()">Check</button>
+      <button class="btn btn-outline" onclick="resetT5()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t5fb"></div>
+  </div>
+
+  <!-- TASK 6: Word Transformation (sentence context) -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-wf">6</div>
+      <div class="task-label">
+        <div class="task-type">Word Transformation · Use the Correct Form</div>
+        <div class="task-q">Use the word in brackets in the correct form to complete the sentence.</div>
+      </div>
+      <div class="score-badge" id="t6score">0/8</div>
+    </div>
+
+    <div id="t6items"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-wf" onclick="checkT6()">Check</button>
+      <button class="btn btn-outline" onclick="resetT6()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t6fb"></div>
+  </div>
+
+  <!-- TASK 7: Multiple Choice – Word Class -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-wf">7</div>
+      <div class="task-label">
+        <div class="task-type">Multiple Choice · Choose the Right Word Class</div>
+        <div class="task-q">Choose the correct form of the word to complete each sentence.</div>
+      </div>
+      <div class="score-badge" id="t7score">0/6</div>
+    </div>
+
+    <div id="t7items"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-wf" onclick="checkT7()">Check</button>
+      <button class="btn btn-outline" onclick="resetT7()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t7fb"></div>
+  </div>
+
+  <!-- TASK 8: Build Word Family Table -->
+  <div class="task">
+    <div class="task-header">
+      <div class="task-num tn-wf">8</div>
+      <div class="task-label">
+        <div class="task-type">Complete the Table · Word Families</div>
+        <div class="task-q">Fill in the missing forms. Use what you know about prefixes and suffixes.</div>
+      </div>
+      <div class="score-badge" id="t8score">0/10</div>
+    </div>
+
+    <div id="t8table"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-wf" onclick="checkT8()">Check</button>
+      <button class="btn btn-outline" onclick="resetT8()">Reset</button>
+    </div>
+    <div class="fb-strip" id="t8fb"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 7 · FINAL QUIZ
+════════════════════════════════ -->
+<div id="tab-quiz" class="section">
+  <div class="sec-head">
+    <div class="sec-title"><div class="dot dot-pr"></div>Final Quiz</div>
+    <div class="sec-sub">15 questions covering both -ED rules and Word Formation. Choose the best answer for each.</div>
+  </div>
+
+  <div id="quizItems"></div>
+
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-pr" onclick="checkQuiz()">Submit Quiz</button>
+    <button class="btn btn-outline" onclick="resetQuiz()">Reset</button>
+  </div>
+
+  <div class="quiz-result" id="quizResult">
+    <div class="quiz-score-big" id="quizScoreBig">—</div>
+    <div class="quiz-score-lbl">out of 15</div>
+    <div class="quiz-msg" id="quizMsg"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>Prof. Salah Sahmoudi</strong> · Abdellah Guennoun High School, Saïss-Fès · Common Core
+</footer>
+
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+// ── TABS ──
+let answeredItems = 0;
+const totalItems = 51; // approximate tracked items
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function updateProgress(add) {
+  answeredItems = Math.min(answeredItems + (add||0), totalItems);
+  const pct = Math.round((answeredItems / totalItems) * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+}
+
+// ═══════════════════════════════
+// TASK 1 – MC Spelling
+// ═══════════════════════════════
+const t1Data = [
+  { q:'He _____ all night for the exam.', verb:'study', opts:['studyed','studied','studid','studiied'], ans:'studied' },
+  { q:'She _____ her old bike and went out.', verb:'fix', opts:['fixed','fixted','fixxed','fixied'], ans:'fixed' },
+  { q:'They _____ in the lake all afternoon.', verb:'swim', opts:['swimmed','swimed','swam','swimed'], ans:'swam', note:'⚠️ Irregular verb!' },
+  { q:'He _____ the door before leaving.', verb:'stop', opts:['stoped','stopped','stopd','stopyed'], ans:'stopped' },
+  { q:'We _____ to music at the party.', verb:'dance', opts:['danced','danceed','danct','dancied'], ans:'danced' },
+  { q:'The children _____ happily in the garden.', verb:'play', opts:['plaied','played','playied','playd'], ans:'played' },
+];
+
+let t1sel = {};
+function buildT1() {
+  const div = document.getElementById('t1items');
+  div.innerHTML = '';
+  t1Data.forEach((item,i) => {
+    const mc = document.createElement('div');
+    mc.className = 'mc-item';
+    mc.innerHTML = `<div class="mc-prompt">${i+1}. ${item.q.replace('_____','<strong>_____</strong>')}${item.note?'<span style="color:var(--muted);font-size:.75rem;margin-left:8px">'+item.note+'</span>':''}</div>
+      <div class="mc-opts" id="t1opts${i}">${item.opts.map(o=>`<button class="mc-opt" onclick="selT1(${i},'${o}',this)">${o}</button>`).join('')}</div>`;
+    div.appendChild(mc);
+  });
+}
+function selT1(i,val,btn) {
+  document.querySelectorAll(`#t1opts${i} .mc-opt`).forEach(b=>b.classList.remove('correct','wrong'));
+  t1sel[i] = val;
+  btn.classList.add('correct');
+}
+function checkT1() {
+  let sc=0;
+  t1Data.forEach((item,i)=>{
+    const btns = document.querySelectorAll(`#t1opts${i} .mc-opt`);
+    btns.forEach(b=>{
+      b.classList.add('disabled');
+      if(b.textContent===item.ans) b.classList.add('reveal');
+    });
+    if(t1sel[i]===item.ans) sc++;
+  });
+  document.getElementById('t1score').textContent=sc+'/'+t1Data.length;
+  const fb=document.getElementById('t1fb');
+  fb.className='fb-strip show '+(sc===t1Data.length?'ok':sc>=4?'info':'err');
+  fb.textContent = sc===t1Data.length?'🎉 Perfect! All -ED spellings correct!':sc>=4?`👍 Good — ${sc}/${t1Data.length}. Review the ones you missed.`:`📖 ${sc}/${t1Data.length}. Go back to the -ED Spelling tab and review!`;
+  updateProgress(1);
+}
+function resetT1(){t1sel={};buildT1();document.getElementById('t1score').textContent='0/6';const fb=document.getElementById('t1fb');fb.className='fb-strip';}
+
+// ═══════════════════════════════
+// TASK 2 – Gap Fill Spelling
+// ═══════════════════════════════
+const t2Data = [
+  { before:'She', verb:'carry', after:'the heavy bags home.', ans:'carried' },
+  { before:'They', verb:'plan', after:'a surprise party last week.', ans:'planned' },
+  { before:'He', verb:'arrive', after:'late to school yesterday.', ans:'arrived' },
+  { before:'We', verb:'try', after:'a new recipe on Friday.', ans:'tried' },
+  { before:'The teacher', verb:'ask', after:'the students to work in groups.', ans:'asked' },
+  { before:'She', verb:'clap', after:'her hands when she heard the news.', ans:'clapped' },
+  { before:'He', verb:'hurry', after:'to catch the bus.', ans:'hurried' },
+  { before:'The rain', verb:'stop', after:'early in the morning.', ans:'stopped' },
+];
+function buildT2() {
+  const div = document.getElementById('t2items');
+  div.innerHTML = '';
+  t2Data.forEach((item,i)=>{
+    div.innerHTML += `<div class="gf-sent">${i+1}. ${item.before} <input class="gf-input" id="t2i${i}" placeholder="${item.verb}..." style="width:120px"> ${item.after} <span class="hint-clue">(${item.verb})</span></div>`;
+  });
+}
+function checkT2(){
+  let sc=0;
+  t2Data.forEach((item,i)=>{
+    const inp=document.getElementById('t2i'+i);
+    const val=inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if(val===item.ans){inp.classList.add('correct');sc++;}
+    else{inp.classList.add('wrong');inp.placeholder=item.ans;}
+  });
+  document.getElementById('t2score').textContent=sc+'/'+t2Data.length;
+  const fb=document.getElementById('t2fb');
+  fb.className='fb-strip show '+(sc===t2Data.length?'ok':sc>=5?'info':'err');
+  fb.textContent=sc===t2Data.length?'🌟 Excellent! All past forms correct!':sc>=5?`Good effort — ${sc}/${t2Data.length} correct. Check the red ones!`:`Keep practicing — ${sc}/${t2Data.length}. Incorrect answers are shown in the box.`;
+  updateProgress(1);
+}
+function resetT2(){buildT2();document.getElementById('t2score').textContent='0/8';document.getElementById('t2fb').className='fb-strip';}
+
+// ═══════════════════════════════
+// TASK 3 – Sort by Pronunciation
+// ═══════════════════════════════
+const t3Words = [
+  {w:'stopped',  sound:'t'},  {w:'watched',  sound:'t'},  {w:'laughed',  sound:'t'},
+  {w:'played',   sound:'d'},  {w:'opened',   sound:'d'},  {w:'called',   sound:'d'},
+  {w:'visited',  sound:'id'}, {w:'decided',  sound:'id'}, {w:'started',  sound:'id'},
+];
+let t3selected = null;
+let t3placed = {};
+function buildT3(){
+  t3selected=null; t3placed={};
+  const bank=document.getElementById('t3bank');
+  bank.innerHTML='';
+  ['col-t','col-d','col-id'].forEach(id=>{
+    const col=document.getElementById(id);
+    const title=col.querySelector('.sort-col-title');
+    col.innerHTML='';
+    col.appendChild(title);
+  });
+  t3Words.forEach((item,i)=>{
+    const btn=document.createElement('button');
+    btn.className='sort-word';
+    btn.id='sw'+i;
+    btn.textContent=item.w;
+    btn.onclick=()=>selectSortWord(i,btn);
+    bank.appendChild(btn);
+  });
+}
+function selectSortWord(i,btn){
+  document.querySelectorAll('.sort-word').forEach(b=>b.style.borderColor='');
+  if(t3placed[i]) return;
+  t3selected=i;
+  btn.style.borderColor='var(--ed-col)';
+}
+function placeWord(col){
+  if(t3selected===null) return;
+  const item=t3Words[t3selected];
+  const colEl=document.getElementById('col-'+col);
+  const slot=document.createElement('div');
+  slot.className='sort-slot slot-'+col;
+  slot.textContent=item.w;
+  slot.dataset.idx=t3selected;
+  slot.dataset.col=col;
+  colEl.appendChild(slot);
+  document.getElementById('sw'+t3selected).classList.add('placed');
+  t3placed[t3selected]=col;
+  t3selected=null;
+}
+function checkT3(){
+  let sc=0;
+  document.querySelectorAll('.sort-slot').forEach(slot=>{
+    const idx=parseInt(slot.dataset.idx);
+    const col=slot.dataset.col;
+    slot.classList.remove('slot-t','slot-d','slot-id','slot-wrong');
+    if(t3Words[idx].sound===col){slot.classList.add('slot-'+col);sc++;}
+    else{slot.classList.add('slot-wrong');slot.textContent=t3Words[idx].w+' (→ /'+t3Words[idx].sound+'/)';}
+  });
+  document.getElementById('t3score').textContent=sc+'/'+t3Words.length;
+  const fb=document.getElementById('t3fb');
+  fb.className='fb-strip show '+(sc===t3Words.length?'ok':sc>=6?'info':'err');
+  fb.textContent=sc===t3Words.length?'🔊 Perfect ear! All sounds correct!':sc>=6?`Nice — ${sc}/9. Review any words that moved to the wrong column.`:`${sc}/9 — Go back to the -ED Sound tab and review the voiceless/voiced rule.`;
+  updateProgress(1);
+}
+function resetT3(){buildT3();document.getElementById('t3score').textContent='0/9';document.getElementById('t3fb').className='fb-strip';}
+
+// ═══════════════════════════════
+// TASK 4 – Error Correction
+// ═══════════════════════════════
+const t4Data = [
+  { sent:'She studyed all night for the test.', wrong:'studyed', ans:'studied' },
+  { sent:'He stoped the car suddenly.', wrong:'stoped', ans:'stopped' },
+  { sent:'They danceed at the wedding.', wrong:'danceed', ans:'danced' },
+  { sent:'She cried because she droped her phone.', wrong:'droped', ans:'dropped' },
+  { sent:'We arriveed at the station on time.', wrong:'arriveed', ans:'arrived' },
+  { sent:'He tryed his best in the exam.', wrong:'tryed', ans:'tried' },
+];
+function buildT4(){
+  const div=document.getElementById('t4items');
+  div.innerHTML='';
+  t4Data.forEach((item,i)=>{
+    const highlighted=item.sent.replace(item.wrong,`<span style="color:var(--red);text-decoration:underline">${item.wrong}</span>`);
+    div.innerHTML+=`<div class="ec-item">
+      <div class="ec-num">${i+1}.</div>
+      <div style="flex:1">
+        <div class="ec-wrong">${highlighted}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+          <span style="font-size:.75rem;color:var(--muted)">Correct form:</span>
+          <input class="ec-input" id="t4i${i}" placeholder="type here…">
+        </div>
+      </div>
+    </div>`;
+  });
+}
+function checkT4(){
+  let sc=0;
+  t4Data.forEach((item,i)=>{
+    const inp=document.getElementById('t4i'+i);
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===item.ans){inp.classList.add('correct');sc++;}
+    else{inp.classList.add('wrong');inp.placeholder='✓ '+item.ans;}
+  });
+  document.getElementById('t4score').textContent=sc+'/'+t4Data.length;
+  const fb=document.getElementById('t4fb');
+  fb.className='fb-strip show '+(sc===t4Data.length?'ok':sc>=4?'info':'err');
+  fb.textContent=sc===t4Data.length?'🎯 Excellent correction skills!':sc>=4?`${sc}/6 correct. Check the highlighted answers.`:`${sc}/6 — Review the four -ED spelling rules carefully.`;
+  updateProgress(1);
+}
+function resetT4(){buildT4();document.getElementById('t4score').textContent='0/6';document.getElementById('t4fb').className='fb-strip';}
+
+// ═══════════════════════════════
+// TASK 5 – Prefix Gap Fill
+// ═══════════════════════════════
+const t5Data = [
+  { word:'honest',      prefix:'dis', ans:'dishonest',      hint:'not honest' },
+  { word:'possible',    prefix:'im',  ans:'impossible',     hint:'not possible' },
+  { word:'legal',       prefix:'il',  ans:'illegal',        hint:'against the law' },
+  { word:'regular',     prefix:'ir',  ans:'irregular',      hint:'not regular' },
+  { word:'agree',       prefix:'dis', ans:'disagree',       hint:'have a different opinion' },
+  { word:'responsible', prefix:'ir',  ans:'irresponsible',  hint:'not responsible' },
+  { word:'understand',  prefix:'mis', ans:'misunderstand',  hint:'understand wrongly' },
+  { word:'complete',    prefix:'in',  ans:'incomplete',     hint:'not finished' },
+];
+function buildT5(){
+  const div=document.getElementById('t5items');
+  div.innerHTML='';
+  t5Data.forEach((item,i)=>{
+    div.innerHTML+=`<div class="gf-sent">${i+1}. The opposite of "<strong>${item.word}</strong>" is: <input class="gf-input" id="t5i${i}" placeholder="___+${item.word}" style="width:160px"> <span class="hint-clue">(${item.hint})</span></div>`;
+  });
+}
+function checkT5(){
+  let sc=0;
+  t5Data.forEach((item,i)=>{
+    const inp=document.getElementById('t5i'+i);
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===item.ans){inp.classList.add('correct');sc++;}
+    else{inp.classList.add('wrong');inp.placeholder='✓ '+item.ans;}
+  });
+  document.getElementById('t5score').textContent=sc+'/'+t5Data.length;
+  const fb=document.getElementById('t5fb');
+  fb.className='fb-strip show '+(sc===t5Data.length?'ok':sc>=5?'info':'err');
+  fb.textContent=sc===t5Data.length?'🎉 All prefixes correct!':sc>=5?`${sc}/8 — Review the prefix rule card for im-/il-/ir-.`:`${sc}/8 — Go back to the Prefixes tab and study the rules again.`;
+  updateProgress(1);
+}
+function resetT5(){buildT5();document.getElementById('t5score').textContent='0/8';document.getElementById('t5fb').className='fb-strip';}
+
+// ═══════════════════════════════
+// TASK 6 – Word Transformation
+// ═══════════════════════════════
+const t6Data = [
+  { sent:'Her _____ in the competition was amazing.', base:'PERFORM', ans:'performance', pos:'noun' },
+  { sent:'He is very _____ about his future.', base:'HOPE', ans:'hopeful', pos:'adjective' },
+  { sent:'The school encourages _____ in students.', base:'CREATE', ans:'creativity', pos:'noun' },
+  { sent:'She spoke _____ to the audience.', base:'CONFIDENT', ans:'confidently', pos:'adverb' },
+  { sent:'The new law is completely _____.', base:'FAIR', ans:'unfair', pos:'adjective' },
+  { sent:'He achieved great _____ in business.', base:'SUCCEED', ans:'success', pos:'noun' },
+  { sent:'It was _____ to leave without saying goodbye.', base:'KIND', ans:'unkind', pos:'adjective' },
+  { sent:'The documentary raised _____ about pollution.', base:'AWARE', ans:'awareness', pos:'noun' },
+];
+function buildT6(){
+  const div=document.getElementById('t6items');
+  div.innerHTML='';
+  t6Data.forEach((item,i)=>{
+    const sent=item.sent.replace('_____','<input class="gf-input" id="t6i'+i+'" placeholder="..." style="width:150px">');
+    div.innerHTML+=`<div class="gf-sent" style="margin-bottom:12px">${i+1}. ${sent} <span class="hint-clue">(${item.base} → ${item.pos})</span></div>`;
+  });
+}
+function checkT6(){
+  let sc=0;
+  t6Data.forEach((item,i)=>{
+    const inp=document.getElementById('t6i'+i);
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===item.ans){inp.classList.add('correct');sc++;}
+    else{inp.classList.add('wrong');inp.placeholder='✓ '+item.ans;}
+  });
+  document.getElementById('t6score').textContent=sc+'/'+t6Data.length;
+  const fb=document.getElementById('t6fb');
+  fb.className='fb-strip show '+(sc===t6Data.length?'ok':sc>=5?'info':'err');
+  fb.textContent=sc===t6Data.length?'🌟 Perfect word transformation!':sc>=5?`${sc}/8 — Good! Check the word class needed in each sentence.`:`${sc}/8 — Read the pos hint and review the suffix table.`;
+  updateProgress(1);
+}
+function resetT6(){buildT6();document.getElementById('t6score').textContent='0/8';document.getElementById('t6fb').className='fb-strip';}
+
+// ═══════════════════════════════
+// TASK 7 – MC Word Class
+// ═══════════════════════════════
+const t7Data = [
+  { q:'The students showed great _____ during the presentation.', opts:['creative','creatively','creativity','creator'], ans:'creativity' },
+  { q:'He is very _____ about learning new languages.', opts:['enthusiasm','enthusiastic','enthusiastically','enthusiast'], ans:'enthusiastic' },
+  { q:'She _____ solved the problem in five minutes.', opts:['quick','quickly','quickness','quicker'], ans:'quickly' },
+  { q:'The _____ of young people can change the world.', opts:['powerful','power','powerfully','powerless'], ans:'power' },
+  { q:'It is _____ to drive without a licence.', opts:['illegal','illegally','illegality','ilegally'], ans:'illegal' },
+  { q:'His speech was full of _____ ideas.', opts:['creatively','creator','creativity','creative'], ans:'creative' },
+];
+let t7sel={};
+function buildT7(){
+  const div=document.getElementById('t7items'); div.innerHTML=''; t7sel={};
+  t7Data.forEach((item,i)=>{
+    div.innerHTML+=`<div class="mc-item">
+      <div class="mc-prompt">${i+1}. ${item.q}</div>
+      <div class="mc-opts" id="t7opts${i}">${item.opts.map(o=>`<button class="mc-opt" onclick="selT7(${i},'${o}',this)">${o}</button>`).join('')}</div>
+    </div>`;
+  });
+}
+function selT7(i,val,btn){
+  document.querySelectorAll(`#t7opts${i} .mc-opt`).forEach(b=>b.classList.remove('correct','wrong'));
+  t7sel[i]=val; btn.classList.add('correct');
+}
+function checkT7(){
+  let sc=0;
+  t7Data.forEach((item,i)=>{
+    document.querySelectorAll(`#t7opts${i} .mc-opt`).forEach(b=>{
+      b.classList.add('disabled');
+      if(b.textContent===item.ans) b.classList.add('reveal');
+    });
+    if(t7sel[i]===item.ans) sc++;
+  });
+  document.getElementById('t7score').textContent=sc+'/'+t7Data.length;
+  const fb=document.getElementById('t7fb');
+  fb.className='fb-strip show '+(sc===t7Data.length?'ok':sc>=4?'info':'err');
+  fb.textContent=sc===t7Data.length?'🎯 All word classes correct!':sc>=4?`${sc}/6 — Think about whether the sentence needs a noun, adjective, or adverb.`:`${sc}/6 — Review suffixes and word class rules in the Suffixes tab.`;
+  updateProgress(1);
+}
+function resetT7(){buildT7();document.getElementById('t7score').textContent='0/6';document.getElementById('t7fb').className='fb-strip';}
+
+// ═══════════════════════════════
+// TASK 8 – Word Family Table
+// ═══════════════════════════════
+const t8Rows = [
+  { verb:'pollute',   noun:'pollution',   adj:'polluted',     adv:'' },
+  { verb:'educate',   noun:'education',   adj:'educational',  adv:'' },
+  { verb:'succeed',   noun:'success',     adj:'successful',   adv:'successfully' },
+  { verb:'',          noun:'happiness',   adj:'happy',        adv:'happily' },
+  { verb:'develop',   noun:'development', adj:'',             adv:'' },
+];
+// Items where students fill in: mark with null in the displayed positions
+const t8Blanks = [
+  {row:0,col:'noun'},{row:0,col:'adj'},
+  {row:1,col:'adj'},
+  {row:2,col:'noun'},{row:2,col:'adv'},
+  {row:3,col:'verb'},{row:3,col:'adv'},
+  {row:4,col:'noun'},{row:4,col:'adj'},{row:4,col:'adv'},
+];
+function buildT8(){
+  const div=document.getElementById('t8table');
+  const headers=['Verb','Noun','Adjective','Adverb'];
+  const keys=['verb','noun','adj','adv'];
+  let html=`<div style="overflow-x:auto"><table class="rule-table" style="min-width:100%">
+    <thead><tr>${headers.map(h=>`<th style="color:var(--wf-col)">${h}</th>`).join('')}</tr></thead><tbody>`;
+  t8Rows.forEach((row,ri)=>{
+    html+=`<tr>`;
+    keys.forEach(k=>{
+      const blankInfo=t8Blanks.find(b=>b.row===ri&&b.col===k);
+      if(blankInfo){
+        html+=`<td><input class="gf-input" id="t8_${ri}_${k}" placeholder="…" style="width:120px"></td>`;
+      } else {
+        html+=`<td style="color:${row[k]?'var(--text)':'var(--muted)'}">${row[k]||'—'}</td>`;
+      }
+    });
+    html+=`</tr>`;
+  });
+  html+=`</tbody></table></div>`;
+  div.innerHTML=html;
+}
+function checkT8(){
+  let sc=0;
+  t8Blanks.forEach(b=>{
+    const inp=document.getElementById(`t8_${b.row}_${b.col}`);
+    if(!inp) return;
+    const correct=t8Rows[b.row][b.col];
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===(correct||'').toLowerCase()){inp.classList.add('correct');sc++;}
+    else{inp.classList.add('wrong');if(correct)inp.placeholder='✓ '+correct; else inp.placeholder='— (none)';}
+  });
+  document.getElementById('t8score').textContent=sc+'/'+t8Blanks.length;
+  const fb=document.getElementById('t8fb');
+  fb.className='fb-strip show '+(sc===t8Blanks.length?'ok':sc>=7?'info':'err');
+  fb.textContent=sc===t8Blanks.length?'🌟 Word family master!':sc>=7?`${sc}/10 — Almost there! Check the highlighted cells.`:`${sc}/10 — Review suffix patterns in the Suffixes tab.`;
+  updateProgress(1);
+}
+function resetT8(){buildT8();document.getElementById('t8score').textContent='0/10';document.getElementById('t8fb').className='fb-strip';}
+
+// ═══════════════════════════════
+// FINAL QUIZ
+// ═══════════════════════════════
+const quizData = [
+  // -ED Spelling
+  { type:'qed', q:'What is the correct past tense of "plan"?', opts:['planed','planned','plannd','planied'], ans:'planned' },
+  { type:'qed', q:'What is the correct past tense of "try"?', opts:['tryed','triied','tried','trying'], ans:'tried' },
+  { type:'qed', q:'What is the correct past tense of "arrive"?', opts:['arriven','arriveed','arrived','arraved'], ans:'arrived' },
+  { type:'qed', q:'Which past tense is spelled INCORRECTLY?', opts:['watched','studied','stoped','danced'], ans:'stoped' },
+  { type:'qed', q:'Which rule applies to "carry → carried"?', opts:['Drop -e, add -ed','Double consonant + -ed','Change y → ied','Just add -ed'], ans:'Change y → ied' },
+  // -ED Pronunciation
+  { type:'qed', q:'How is the -ed in "watched" pronounced?', opts:['/d/','/ ɪd/','/ t/','/ ɛd/'], ans:'/ t/' },
+  { type:'qed', q:'How is the -ed in "visited" pronounced?', opts:['/t/','/ d/','/ ɪd/','/ ɛd/'], ans:'/ ɪd/' },
+  { type:'qed', q:'Which word has the /d/ pronunciation of -ed?', opts:['stopped','watched','played','wanted'], ans:'played' },
+  // Word Formation – Prefixes
+  { type:'qwf', q:'The opposite of "responsible" is:', opts:['unresponsible','disresponsible','irresponsible','misresponsible'], ans:'irresponsible' },
+  { type:'qwf', q:'Which prefix means "again"?', opts:['un-','re-','dis-','mis-'], ans:'re-' },
+  { type:'qwf', q:'Choose the correct negative form: "___possible"', opts:['un-','dis-','im-','il-'], ans:'im-' },
+  // Word Formation – Suffixes
+  { type:'qwf', q:'The noun form of "educate" is:', opts:['educateful','education','educative','educator'], ans:'education' },
+  { type:'qwf', q:'"She spoke _____." Which word completes the sentence? (CAREFUL)', opts:['careful','care','carefully','careless'], ans:'carefully' },
+  { type:'qwf', q:'The adjective from "hope" is:', opts:['hopeness','hopefully','hopeful','hoping'], ans:'hopeful' },
+  // Mixed
+  { type:'qmix', q:'"He _____ the competition." (SUCCESS — use the correct form)', opts:['success','successful','succeeded','successfully'], ans:'succeeded' },
+];
+
+let qSel={};
+function buildQuiz(){
+  qSel={};
+  const div=document.getElementById('quizItems'); div.innerHTML='';
+  quizData.forEach((item,i)=>{
+    div.innerHTML+=`<div class="quiz-q ${item.type}">
+      <div class="quiz-q-text">${i+1}. ${item.q}</div>
+      <div class="quiz-opts" id="qq${i}">${item.opts.map(o=>`<button class="qopt" onclick="selQ(${i},'${o}',this)">${o}</button>`).join('')}</div>
+    </div>`;
+  });
+}
+function selQ(i,val,btn){
+  document.querySelectorAll(`#qq${i} .qopt`).forEach(b=>b.classList.remove('correct','wrong'));
+  qSel[i]=val; btn.classList.add('correct');
+}
+function checkQuiz(){
+  let sc=0;
+  quizData.forEach((item,i)=>{
+    document.querySelectorAll(`#qq${i} .qopt`).forEach(b=>{
+      b.classList.add('disabled');
+      if(b.textContent===item.ans) b.classList.add('reveal');
+      else if(b.classList.contains('correct')) b.classList.add('wrong');
+    });
+    if(qSel[i]===item.ans) sc++;
+  });
+  const res=document.getElementById('quizResult');
+  res.style.display='block';
+  document.getElementById('quizScoreBig').textContent=sc;
+  const pct=Math.round(sc/quizData.length*100);
+  const msg = pct===100?'🏆 Outstanding! You have mastered both topics!':
+              pct>=80?'🌟 Excellent work! A few things to review.':
+              pct>=60?'👍 Good effort! Keep practising.':
+              '📖 Keep studying — go back to the lesson tabs for review.';
+  document.getElementById('quizMsg').textContent=msg;
+  document.getElementById('quizMsg').style.color = pct>=80?'var(--green)':pct>=60?'var(--ed-col)':'var(--red)';
+  updateProgress(2);
+}
+function resetQuiz(){buildQuiz();document.getElementById('quizResult').style.display='none';}
+
+// ── INIT ──
+buildT1(); buildT2(); buildT3(); buildT4();
+buildT5(); buildT6(); buildT7(); buildT8();
+buildQuiz();
+</script>
+</body>
+</html>
